@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Notice and Wonder</title>
+  <style>
+    :root{
+      --bg1: #FFDEE9;
+      --bg2: #B5FFFC;
+      --card: #ffffff;
+      --text: #0B0B3B;
+      --accent1: #FF6B6B;
+      --accent2: #FFD93D;
+      --accent3: #6BCB77;
+      --accent4: #5EA3FF;
+      --radius: 14px;
+      --big: 32px;
+      --xl: 48px;
+      --pad: 20px;
+    }
+
+    html,body{
+      height:100%;
+      margin:0;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:30px auto;
+      padding:24px;
+    }
+
+    header{
+      background: rgba(255,255,255,0.85);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+      text-align:center;
+      margin-bottom:18px;
+    }
+
+    h1{
+      margin:6px 0 8px;
+      font-size: clamp(36px, 6vw, var(--xl));
+      letter-spacing: -1px;
+      color: #2B0B3B;
+    }
+
+    p.lead{
+      margin:0;
+      font-size: clamp(18px, 2.4vw, 28px);
+      color:#2b2b2b;
+      opacity:0.95;
+    }
+
+    .directions{
+      margin:14px 0 20px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.95), rgba(255,255,255,0.80));
+      padding:14px;
+      border-radius:12px;
+      font-size: clamp(20px,2.5vw,var(--big));
+      line-height:1.35;
+    }
+
+    .button-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin:16px 0 20px;
+      justify-content:center;
+    }
+
+    .loc-btn{
+      text-decoration:none;
+      display:inline-block;
+      padding:18px 26px;
+      border-radius:12px;
+      font-weight:700;
+      font-size: clamp(20px,2.3vw,var(--big));
+      color:white;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.12);
+      transition: transform .12s ease, box-shadow .12s ease;
+      border: none;
+      cursor:pointer;
+    }
+
+    .loc-btn:active{ transform: translateY(2px); }
+
+    .mex { background: linear-gradient(135deg, var(--accent1), #FF8A80); }
+    .sea { background: linear-gradient(135deg, var(--accent4), #84A9FF); }
+    .him { background: linear-gradient(135deg, var(--accent3), #9AF7B8); color:#032B16; }
+    .nz  { background: linear-gradient(135deg, var(--accent2), #FFE08A); color:#2B1F00; }
+
+    .cards{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:14px;
+      margin-top:12px;
+    }
+
+    @media(min-width:900px){
+      .cards{ grid-template-columns: 1fr 1fr; }
+    }
+
+    .card{
+      background: var(--card);
+      padding:14px;
+      border-radius:12px;
+      box-shadow: 0 6px 14px rgba(11,11,59,0.06);
+      min-height:220px;
+    }
+
+    .card h2{
+      margin:6px 0 8px;
+      font-size: clamp(20px,2.6vw,28px);
+    }
+
+    label{
+      display:block;
+      font-size: clamp(18px,2.2vw,22px);
+      margin:8px 0 6px;
+      font-weight:700;
+    }
+
+    textarea{
+      width:100%;
+      min-height:90px;
+      resize:vertical;
+      font-size: clamp(18px,2.1vw,20px);
+      padding:12px;
+      border-radius:10px;
+      border:2px solid rgba(0,0,0,0.06);
+      box-sizing:border-box;
+      font-family:inherit;
+    }
+
+    .footer{
+      margin-top:18px;
+      text-align:center;
+      font-size:18px;
+      color:#2b2b2b;
+      opacity:0.9;
+    }
+
+    /* Focus styles for accessibility */
+    .loc-btn:focus, textarea:focus { outline: 4px solid rgba(0,0,0,0.06); outline-offset:3px; }
+
+    /* Small helper */
+    .small{
+      font-size: clamp(14px, 1.6vw, 16px);
+      opacity:0.9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Notice and Wonder</h1>
+      <p class="lead">Explore places in Google Earth. Then write what you <strong>notice</strong> and what you <strong>wonder</strong>.</p>
+    </header>
+
+    <div class="directions" role="region" aria-label="Directions">
+      <strong>Directions:</strong>
+      <ol style="margin:10px 0 0; padding-left:22px;">
+        <li style="margin-bottom:8px;">Click each location button below to open the place in Google Earth (it opens in a new tab).</li>
+        <li style="margin-bottom:8px;">After you look at all locations, type what you <strong>notice</strong> and what you <strong>wonder</strong> .</li>
+        <li>Be curious—there are no wrong answers!</li>
+      </ol>
+    </div>
+
+    <div class="button-row" role="navigation" aria-label="Location links">
+      <a class="loc-btn mex" href="https://earth.google.com/web/search/mexico/@24.11715239,-104.58814094,2268.37299803a,863907.15617582d,35y,0.00000002h,60.00690364t,0r/data=CigiJgokCWDLdqo8rR7AEWltF5FEFCLAGewN2-FjHF1AIWCYo7rUYlxAOgMKATA" target="_blank" rel="noopener noreferrer" aria-label="Open Mexico in Google Earth">Mexico</a>
+
+      <a class="loc-btn sea" href="https://earth.google.com/web/search/Seattle,+WA/@46.48275971,-124.12169695,-54.06606632a,1211427.37870485d,35y,-0.00000082h,22.9507267t,0r/data=CigiJgokCfn8WIQMsD5AETPnzVv9DDVAGfNSpzrxqlfAIQXNaZIdtlzAOgMKATA" target="_blank" rel="noopener noreferrer" aria-label="Open Seattle, WA in Google Earth">Seattle, WA</a>
+
+      <a class="loc-btn him" href="https://earth.google.com/web/search/Himalayas/@25.50977213,90.38708677,1.21592674a,5152346.83139741d,35y,0.00004133h,0.15977379t,360r/data=CigiJgokCXugq6cYYklAEe3dD2jWbEVAGb_-aAcAaFvAIR3tKS6mU2HAOgMKATA" target="_blank" rel="noopener noreferrer" aria-label="Open the Himalayas in Google Earth">Himalayas</a>
+
+      <a class="loc-btn nz" href="https://earth.google.com/web/search/new+zealand/@-43.85813013,168.91978217,-70.16730953a,687031.69075102d,35y,36.90788215h,56.54381107t,0r/data=CigiJgokCVFHpoFQW0FAEQeVAKR42gvAGVvwBS4GFGNAIb1wrznRJDxAOgMKATA" target="_blank" rel="noopener noreferrer" aria-label="Open New Zealand in Google Earth">New Zealand</a>
+    </div>
+
+   
